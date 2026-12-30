@@ -35,3 +35,38 @@ jobs:
 
       - name: Run tests
         run: pytest -W error::RuntimeWarning
+
+  action-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate sample experiment CSV
+        run: |
+          python3 -c '
+          import csv, random
+          rng = random.Random(42)
+          with open("sample_ab.csv", "w", newline="", encoding="utf-8") as fh:
+              w = csv.writer(fh)
+              w.writerow(["variant", "region", "revenue"])
+              for i in range(120):
+                  reg = "north" if i % 2 == 0 else "south"
+                  w.writerow(["control", reg, round(rng.gauss(10.0, 2.0), 4)])
+                  w.writerow(["treatment", reg, round(rng.gauss(11.0, 2.0), 4)])
+          '
+
+      - name: Run composite GitHub Action self-test
+        id: lint
+        uses: ./
+        with:
+          file: sample_ab.csv
+          group: variant
+          metric: revenue
+          mode: ab
+          strict: "true"
+          package-spec: "."
+
+      - name: Assert action outputs
+        run: |
+          test "${{ steps.lint.outputs.verdict }}" = "LOOKS_SOUND"
+          test -f "${{ steps.lint.outputs.report-json }}"

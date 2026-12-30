@@ -5,6 +5,7 @@
 **LLM-friendly, offline causal & statistical linting for CSVs and AI agents.**
 
 [![PyPI](https://img.shields.io/pypi/v/causallint?style=flat-square&color=38BDF8)](https://pypi.org/project/causallint/)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Don12138/causallint/blob/main/examples/causallint_demo.ipynb)
 [![AI Agents](https://img.shields.io/badge/AI%20Agents-llms.txt%20%7C%20SKILL.md-A78BFA?style=flat-square)](llms.txt)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-38BDF8?style=flat-square&logo=python&logoColor=white)
 ![Dependencies: 3](https://img.shields.io/badge/deps-numpy%20%7C%20scipy%20%7C%20pandas-34D399?style=flat-square)
@@ -39,8 +40,9 @@ Quote exact numbers from `overall`, report every CRITICAL/WARNING finding and `s
 and ask about temporal ordering before acting on a Simpson reversal or mix shift.
 ```
 
-- **Agent Docs**: [`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt) · [`AGENTS.md`](AGENTS.md) · [`skills/causallint/SKILL.md`](skills/causallint/SKILL.md) · [`docs/agent-playbook.md`](docs/agent-playbook.md) · [`docs/checks.md`](docs/checks.md)
+- **Agent Docs**: [`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt) · [`AGENTS.md`](AGENTS.md) · [`skills/causallint/SKILL.md`](skills/causallint/SKILL.md) · [`docs/agent-playbook.md`](docs/agent-playbook.md) · [`docs/checks.md`](docs/checks.md) · [`Colab Demo`](examples/causallint_demo.ipynb)
 - **Offline Runtime Discovery**: `causallint prime` · `causallint schema` · `causallint list-checks --format json` · `causallint explain <CODE> --format json` (strict RFC 8259 JSON for both reports and controlled errors)
+- **Optional Local MCP Server** (`pip install "causallint[mcp]"`): `uvx --from "causallint[mcp]" causallint-mcp` exposes `inspect_table`, `check_table`, `list_checks`, `explain_check` over stdio.
 
 ---
 
@@ -151,6 +153,44 @@ report = check(df, group="variant", num="orders", den="visits", unit="user_id", 
 print(report.verdict)        # "DO_NOT_TRUST_YET" | "PROCEED_WITH_CAUTION" | "LOOKS_SOUND"
 print(report.to_text())      # concise verdict (or .to_markdown() / .to_json())
 ```
+
+<details>
+<summary><strong>Integrations: MCP Client Config, GitHub Action &amp; pre-commit</strong></summary>
+
+**MCP (`mcp.json` / Claude Desktop / Cursor)**
+```json
+{
+  "mcpServers": {
+    "causallint": {
+      "command": "uvx",
+      "args": ["--from", "causallint[mcp]", "causallint-mcp"]
+    }
+  }
+}
+```
+
+**GitHub Actions (`action.yml`)**
+```yaml
+- uses: Don12138/causallint@main
+  with:
+    file: data/experiment.csv
+    group: variant
+    metric: revenue
+    mode: ab
+    strict: "true"
+```
+
+**pre-commit (`.pre-commit-config.yaml`)**
+```yaml
+- repo: https://github.com/Don12138/causallint
+  rev: main
+  hooks:
+    - id: causallint
+      files: ^data/experiment\.csv$
+      args: ["--group", "variant", "--metric", "revenue", "--mode", "ab", "--strict"]
+```
+
+</details>
 
 ---
 

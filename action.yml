@@ -1,0 +1,137 @@
+name: "causallint"
+description: "Run offline deterministic causal & statistical validity checks on a CSV, TSV, or Parquet table."
+author: "Lidong Chen"
+
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  file:
+    description: "Path to the CSV, TSV, or Parquet file to audit."
+    required: true
+  group:
+    description: "Binary group column defining control vs treatment."
+    required: true
+  metric:
+    description: "Continuous or 0/1 binary target metric column (mutually exclusive with num/den)."
+    required: false
+    default: ""
+  num:
+    description: "Ratio metric numerator column (use with den)."
+    required: false
+    default: ""
+  den:
+    description: "Ratio metric denominator column (use with num)."
+    required: false
+    default: ""
+  mode:
+    description: "Analysis mode: auto, ab, or observational."
+    required: false
+    default: "auto"
+  extra-args:
+    description: "Optional additional CLI flags (e.g. '--unit user_id --pre-metric rev_pre --time week')."
+    required: false
+    default: ""
+  strict:
+    description: "Fail the workflow step (exit code 2) when any CRITICAL finding is detected."
+    required: false
+    default: "false"
+  write-summary:
+    description: "Append the Markdown diagnostic report to the GitHub Actions job summary."
+    required: false
+    default: "true"
+  python-version:
+    description: "Python version to use for running causallint."
+    required: false
+    default: "3.12"
+  package-spec:
+    description: "Package specifier to install (e.g. 'causallint', 'causallint[parquet]', or '.' in local tests)."
+    required: false
+    default: "causallint"
+
+outputs:
+  verdict:
+    description: "Lint verdict: DO_NOT_TRUST_YET, PROCEED_WITH_CAUTION, or LOOKS_SOUND."
+    value: ${{ steps.run-causallint.outputs.verdict }}
+  report-json:
+    description: "Path to the generated RFC 8259 JSON report file."
+    value: ${{ steps.run-causallint.outputs.report-json }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install causallint
+      shell: bash
+      env:
+        PKG_SPEC: ${{ inputs.package-spec }}
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install "$PKG_SPEC"
+
+    - name: Run causallint checks
+      id: run-causallint
+      shell: bash
+      env:
+        CL_FILE: ${{ inputs.file }}
+        CL_GROUP: ${{ inputs.group }}
+        CL_METRIC: ${{ inputs.metric }}
+        CL_NUM: ${{ inputs.num }}
+        CL_DEN: ${{ inputs.den }}
+        CL_MODE: ${{ inputs.mode }}
+        CL_EXTRA: ${{ inputs.extra-args }}
+        CL_STRICT: ${{ inputs.strict }}
+        CL_WRITE_SUMMARY: ${{ inputs.write-summary }}
+      run: |
+        python - <<'PY'
+        import json, os, shlex, subprocess, sys
+        from pathlib import Path
+
+        cmd = ["causallint", "check", os.environ["CL_FILE"], "--group", os.environ["CL_GROUP"], "--mode", os.environ["CL_MODE"]]
+        if os.environ.get("CL_METRIC"):
+            cmd.extend(["--metric", os.environ["CL_METRIC"]])
+        if os.environ.get("CL_NUM"):
+            cmd.extend(["--num", os.environ["CL_NUM"]])
+        if os.environ.get("CL_DEN"):
+            cmd.extend(["--den", os.environ["CL_DEN"]])
+        if os.environ.get("CL_EXTRA"):
+            cmd.extend(shlex.split(os.environ["CL_EXTRA"]))
+
+        strict = os.environ.get("CL_STRICT", "false").lower() == "true"
+        write_summary = os.environ.get("CL_WRITE_SUMMARY", "true").lower() == "true"
+
+        out_dir = Path(os.environ.get("RUNNER_TEMP", "."))
+        report_json_path = out_dir / "causallint-report.json"
+
+        json_cmd = [*cmd, "--format", "json"]
+        if strict:
+            json_cmd.append("--strict")
+        proc = subprocess.run(json_cmd, capture_output=True, text=True)
+        if proc.returncode not in (0, 2):
+            sys.stderr.write(proc.stderr or proc.stdout)
+            raise SystemExit(proc.returncode)
+
+        report_json_path.write_text(proc.stdout, encoding="utf-8")
+        payload = json.loads(proc.stdout)
+        verdict = str(payload.get("verdict", ""))
+        print(f"causallint verdict: {verdict}")
+
+        md_proc = subprocess.run([*cmd, "--format", "md"], capture_output=True, text=True)
+        if md_proc.returncode == 0:
+            print(md_proc.stdout)
+            if write_summary and os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                    fh.write(md_proc.stdout + "\n")
+
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+                fh.write(f"verdict={verdict}\n")
+                fh.write(f"report-json={report_json_path}\n")
+
+        raise SystemExit(proc.returncode)
+        PY

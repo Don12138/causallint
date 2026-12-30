@@ -30,18 +30,24 @@ keywords = [
     "ai-agents",
     "agent-skill",
     "llms-txt",
+    "mcp",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
+    "Environment :: Console",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
     "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
 ]
 dependencies = [
     "numpy>=1.24",
@@ -51,6 +57,7 @@ dependencies = [
 
 [project.optional-dependencies]
 parquet = ["pyarrow>=14.0"]
+mcp = ["mcp>=1.2"]
 dev = [
     "pytest>=8.0",
     "ruff>=0.8",
@@ -58,6 +65,7 @@ dev = [
 
 [project.scripts]
 causallint = "causallint.cli:main"
+causallint-mcp = "causallint.mcp_server:main"
 
 [project.urls]
 Homepage = "https://github.com/Don12138/causallint"

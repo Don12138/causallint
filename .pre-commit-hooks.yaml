@@ -1,0 +1,7 @@
+- id: causallint
+  name: causallint
+  description: Run deterministic causal and statistical validity checks on CSV/TSV/Parquet tables.
+  entry: causallint check
+  language: python
+  types_or: [csv, tsv]
+  require_serial: false

@@ -11,6 +11,8 @@
 - CLI catalog & explanations: `causallint list-checks [--format json]` and `causallint explain <CODE> [--format json]`
 - CLI schema & agent prime: `causallint schema [--target all|report|guide|error|cli-flags]` and `causallint prime [--format text|json]`
 - CLI install bundled skill: `causallint init-skill --target antigravity|claude|codex|cursor|custom [--dir <path>] [--force]`
+- Optional local MCP stdio server (`pip install "causallint[mcp]"`): `causallint-mcp` (tools: `inspect_table`, `check_table`, `list_checks`, `explain_check`)
+- GitHub Action & pre-commit: root `action.yml` and `.pre-commit-hooks.yaml`
 - Python API: `from causallint import check; report = check(df_or_path, group=..., metric=...)`
 
 ## Key Flags (Unlocking All 20 Causal Problem Probes)
@@ -52,3 +54,4 @@
 - [docs/agent-playbook.md](docs/agent-playbook.md): Step-by-step operating procedure for AI agents.
 - [docs/checks.md](docs/checks.md): Exact formulas, thresholds, and false-positive boundaries for all 20 causal problems.
 - [skills/causallint/SKILL.md](skills/causallint/SKILL.md): Portable Agent Skill at standard repo discovery path (mirrored in `src/causallint/skill/SKILL.md`).
+- [examples/causallint_demo.ipynb](examples/causallint_demo.ipynb): Interactive Colab / Jupyter notebook demonstrating 4 core causal traps.

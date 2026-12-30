@@ -1,0 +1,24 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "causallint",
+  "description": "Offline, deterministic causal & statistical linting for CSV/TSV/Parquet tables and AI coding agents (numpy, scipy, pandas only).",
+  "branch": "main",
+  "folders": [
+    "docs",
+    "skills"
+  ],
+  "excludeFolders": [
+    "tests",
+    "scripts",
+    "docs/assets",
+    ".github",
+    "examples"
+  ],
+  "rules": [
+    "Always inspect unknown tabular files with `causallint <file> --format json` before choosing flags or drawing conclusions.",
+    "Always pass `--format json` when calling causallint from an AI agent and quote exact statistics from `overall`, every CRITICAL/WARNING finding, and `skipped_checks`.",
+    "Never automatically resolve SIMPSON_REVERSAL, PARTIAL_SIMPSON, or MIX_SHIFT_DOMINANT as causal proof; ask the user whether the flagged dimension occurred before treatment (confounder) or after treatment (mediator/collider).",
+    "Never interpret UNDERPOWERED_NULL (p >= alpha) as proof of zero effect; report the 80%-power MDE.",
+    "Keep runtime dependencies strictly to numpy, scipy, and pandas unless the user explicitly opts into `causallint[parquet]` or `causallint[mcp]`."
+  ]
+}
