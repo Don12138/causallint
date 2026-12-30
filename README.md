@@ -171,7 +171,7 @@ print(report.to_text())      # concise verdict (or .to_markdown() / .to_json())
 
 **GitHub Actions (`action.yml`)**
 ```yaml
-- uses: Don12138/causallint@main
+- uses: Don12138/causallint@v0.2.0
   with:
     file: data/experiment.csv
     group: variant
@@ -183,7 +183,7 @@ print(report.to_text())      # concise verdict (or .to_markdown() / .to_json())
 **pre-commit (`.pre-commit-config.yaml`)**
 ```yaml
 - repo: https://github.com/Don12138/causallint
-  rev: main
+  rev: v0.2.0
   hooks:
     - id: causallint
       files: ^data/experiment\.csv$

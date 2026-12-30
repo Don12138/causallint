@@ -27,7 +27,7 @@ causallint explain <CODE> --format json
 ## Repository Architecture & Invariants
 
 - `src/causallint/`: core package (`loader.py`, `stats.py`, `engine.py`, `formatters.py`, `catalog.py`, `schema.py`, `cli.py`, `mcp_server.py`, `types.py`, `checks/`).
-- `action.yml`, `.pre-commit-hooks.yaml`, `context7.json`, `examples/causallint_demo.ipynb`: CI/pre-commit/Context7/Colab integrations.
+- `action.yml`, `.pre-commit-hooks.yaml`, `examples/causallint_demo.ipynb`: CI, pre-commit, and Colab integrations.
 - `tests/`: unit tests plus 20 dedicated problem suites in `tests/problems/test_p01_*.py` .. `test_p20_*.py`.
 - `scripts/generate_llms_full.py`: regenerates `llms-full.txt` deterministically from `llms.txt`, `schema.py`, `catalog.py`, `docs/agent-playbook.md`, and `docs/checks.md`.
 - `scripts/generate_assets.py`: regenerates README charts/GIFs under `docs/assets/` (requires optional `matplotlib` and `pillow` at doc-build time only).

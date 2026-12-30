@@ -110,13 +110,6 @@ def test_pre_commit_flag_order_with_trailing_file_path(tmp_path: Path, capsys) -
 def test_integration_manifests_and_notebook_structure() -> None:
     repo = Path(__file__).resolve().parent.parent
 
-    # context7.json schema and exclusions
-    c7 = json.loads((repo / "context7.json").read_text(encoding="utf-8"))
-    assert c7["$schema"] == "https://context7.com/schema/context7.json"
-    assert "docs" in c7["folders"]
-    assert "tests" in c7["excludeFolders"]
-    assert len(c7["rules"]) >= 3
-
     # .pre-commit-hooks.yaml
     pc_text = (repo / ".pre-commit-hooks.yaml").read_text(encoding="utf-8")
     assert "id: causallint" in pc_text
