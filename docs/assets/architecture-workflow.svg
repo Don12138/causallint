@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" width="1080" height="420" role="img" aria-label="causallint offline deterministic engine and AI agent workflow">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#111C33"/>
+    </linearGradient>
+    <linearGradient id="engineBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#FBBF24"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="0" y="0" width="1080" height="420" rx="16" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="1078" height="418" rx="15" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">causallint Architecture: Deterministic Local Math + AI Agent Reasoning</text>
+  <text x="36" y="64" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" fill="#94A3B8">Zero LLM SDKs, zero network calls, 3 runtime deps (numpy, scipy, pandas) — safe on sensitive internal tables</text>
+
+  <!-- Stage 1: Input Data -->
+  <rect x="32" y="96" width="196" height="236" rx="12" fill="#162033" stroke="#334155" stroke-width="1.5"/>
+  <rect x="32" y="96" width="196" height="34" rx="12" fill="#1E293B"/>
+  <rect x="32" y="118" width="196" height="12" fill="#1E293B"/>
+  <text x="130" y="118" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#38BDF8">1. RAW TABULAR INPUT</text>
+
+  <rect x="48" y="146" width="164" height="36" rx="7" fill="#0F172A" stroke="#334155"/>
+  <text x="130" y="168" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#E2E8F0">CSV / TSV / Parquet / stdin</text>
+
+  <text x="48" y="206" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#CBD5E1">Tolerant Loader:</text>
+  <text x="48" y="226" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#94A3B8">• Auto sep (, ; | @ \t)</text>
+  <text x="48" y="244" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#94A3B8">• UTF-8 BOM / GBK / Latin1</text>
+  <text x="48" y="262" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#94A3B8">• Cleans %, $, commas, ±inf</text>
+  <text x="48" y="280" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#94A3B8">• Skips row indices &amp; IDs</text>
+  <text x="48" y="298" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#94A3B8">• Zero-arg command guide</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="228" y1="214" x2="266" y2="214" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Stage 2: Deterministic Engine -->
+  <rect x="274" y="88" width="444" height="252" rx="14" fill="#131D31" stroke="url(#engineBorder)" stroke-width="2"/>
+  <text x="496" y="114" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">2. OFFLINE DETERMINISTIC ENGINE (20 CAUSAL PROBES)</text>
+
+  <!-- Probe Group A -->
+  <rect x="290" y="128" width="200" height="94" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="302" y="146" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#F43F5E">Confounding &amp; Design</text>
+  <text x="302" y="164" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Simpson Reversal (Mean/Ratio)</text>
+  <text x="302" y="180" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Exact Kitagawa Mix-Shift</text>
+  <text x="302" y="196" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Propensity Overlap (L2 AUC)</text>
+  <text x="302" y="212" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• SRM, Bad Controls &amp; Leakage</text>
+
+  <!-- Probe Group B -->
+  <rect x="502" y="128" width="200" height="94" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="514" y="146" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FBBF24">Robustness &amp; Inference</text>
+  <text x="514" y="164" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Welch t / Z / Delta Method</text>
+  <text x="514" y="180" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• E-value &amp; Cinelli-Hazlett RV</text>
+  <text x="514" y="196" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• BH-FDR, MDE, Outliers, Attrition</text>
+  <text x="514" y="212" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Placebo Perm &amp; Subset Stability</text>
+
+  <!-- Probe Group C -->
+  <rect x="290" y="232" width="200" height="94" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="302" y="250" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#38BDF8">Panel, Time &amp; Clustering</text>
+  <text x="302" y="268" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• SUTVA Flickering &amp; ICC/N_eff</text>
+  <text x="302" y="284" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Parallel Trends &amp; Novelty Decay</text>
+  <text x="302" y="300" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Always-Valid mSPRT Peeking</text>
+  <text x="302" y="316" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Staggered DiD TWFE Risk</text>
+
+  <!-- Probe Group D -->
+  <rect x="502" y="232" width="200" height="94" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="514" y="250" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#34D399">Quasi-Exp, HTE &amp; Bias</text>
+  <text x="514" y="268" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Pre-Metric, CUPED, Lord's, RTM</text>
+  <text x="514" y="284" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Weak IV (F_eff) &amp; LATE / ITT</text>
+  <text x="514" y="300" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• RDD Manipulation &amp; Local Linear</text>
+  <text x="514" y="316" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Qini/RATE/HTE, Immortal, Error</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="718" y1="168" x2="758" y2="168" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <line x1="718" y1="264" x2="758" y2="264" stroke="#FBBF24" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+
+  <!-- Stage 3A: Human Output -->
+  <rect x="766" y="96" width="282" height="114" rx="12" fill="#162033" stroke="#34D399" stroke-width="1.5"/>
+  <text x="782" y="120" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#34D399">3A. HUMAN / CI OUTPUT</text>
+  <text x="782" y="142" font-family="Consolas, monospace" font-size="11" fill="#E2E8F0">--format text | md | --verbose</text>
+  <text x="782" y="162" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#94A3B8">• 5-line top verdict + exact 95% CI</text>
+  <text x="782" y="180" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#94A3B8">• PR-ready Markdown tables</text>
+  <text x="782" y="198" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#94A3B8">• --strict exits 2 on CRITICAL</text>
+
+  <!-- Stage 3B: AI Agent Output -->
+  <rect x="766" y="222" width="282" height="110" rx="12" fill="#162033" stroke="#FBBF24" stroke-width="1.5"/>
+  <text x="782" y="246" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FBBF24">3B. AI AGENT LOOP (SKILL.md)</text>
+  <text x="782" y="268" font-family="Consolas, monospace" font-size="11" fill="#E2E8F0">--format json + explain &lt;CODE&gt;</text>
+  <text x="782" y="288" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#94A3B8">• Exact stats + skipped_checks hints</text>
+  <text x="782" y="306" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#94A3B8">• Mandatory temporal follow-up Qs</text>
+  <text x="782" y="324" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#94A3B8">• Claude / Codex / Cursor / Antigravity</text>
+
+  <!-- Footer Banner -->
+  <rect x="32" y="358" width="1016" height="40" rx="9" fill="#0F172A" stroke="#1E293B"/>
+  <text x="540" y="382" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#CBD5E1">
+    <tspan font-weight="700" fill="#38BDF8">Division of Labor:</tspan> causallint computes exact, repeatable statistical evidence locally  →  Humans &amp; AI agents verify causal ordering (Confounder vs Mediator / Collider)
+  </text>
+</svg>

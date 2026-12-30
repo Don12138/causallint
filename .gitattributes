@@ -1,0 +1,12 @@
+# Normalize text files to LF across Windows and Linux/macOS CI
+* text=auto eol=lf
+
+# Mark binary files explicitly
+*.png binary
+*.gif binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.whl binary
+*.parquet binary

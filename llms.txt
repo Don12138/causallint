@@ -1,0 +1,54 @@
+# causallint
+
+> Idiot-proof causal & statistical linting for CSVs and AI agents.
+> 100% local, offline, deterministic Python package (`numpy`, `scipy`, `pandas` only) covering 20 classic causal inference and experimentation failure modes.
+
+## Entry Points
+
+- CLI zero-arg column guide: `causallint <file> [--format json]`
+- CLI check: `causallint check <file> --group <col> (--metric <col> | --num <col> --den <col>) [options] --format json`
+- CLI shorthand (same as `check`): `causallint <file> --group <col> --metric <col> --format json`
+- CLI catalog & explanations: `causallint list-checks [--format json]` and `causallint explain <CODE> [--format json]`
+- CLI schema & agent prime: `causallint schema [--target all|report|guide|error|cli-flags]` and `causallint prime [--format text|json]`
+- CLI install bundled skill: `causallint init-skill --target antigravity|claude|codex|cursor|custom [--dir <path>] [--force]`
+- Python API: `from causallint import check; report = check(df_or_path, group=..., metric=...)`
+
+## Key Flags (Unlocking All 20 Causal Problem Probes)
+
+- `--group <col>`: required binary group column (if >2 values, pass `--control <v1> --treatment <v2>`).
+- `--metric <col>`: continuous or 0/1 binary target column (auto-selects Welch t + Mann-Whitney U or two-proportion Z).
+- `--num <col> --den <col>`: ratio metric (Delta Method; aggregates by `--unit` when provided).
+- `--mode auto|ab|observational`: `ab` enables strict SRM (`CRITICAL` at p<0.001); `observational` avoids false SRM alarms.
+- `--expected-ratio <float>`: planned treatment share in `(0, 1)`, e.g. `0.5` or `0.2`.
+- `--unit <col>`: entity ID column; unlocks `UNIT_FLICKERING`, `PSEUDO_REPLICATION` (ICC + $N_{\text{eff}}$), and panel staggered DiD when paired with `--time`.
+- `--dims <c1,c2>`: explicit covariate columns (default: auto-detect excluding IDs, row indices, leakage, and post-treatment cols).
+- `--post-treatment <c1,c2>`: known post-treatment mediators/colliders excluded from confounder & overlap models.
+- `--pre-metric <col>`: pre-treatment baseline outcome; unlocks `PRE_PERIOD_IMBALANCE`, `CUPED_CONCLUSION_FLIP`, `LORDS_PARADOX_DIVERGENCE`, and `REGRESSION_TO_THE_MEAN`.
+- `--time <col>` (+ `--event-time <val>`): unlocks `PARALLEL_TRENDS_VIOLATION`, `TIME_INSTABILITY`, `PEEKING_RISK` / `SEQUENTIAL_CONFIRMED` (always-valid mSPRT), and staggered DiD with `--unit`.
+- `--score <col>`: predicted uplift/CATE score; unlocks Qini, RATE (`AUTOC`), monotonicity, and `SLEEPING_DOGS_DETECTED`.
+- `--received <col>` or `--instrument <col>`: unlocks `WEAK_INSTRUMENT` (HC1 effective F), `NONCOMPLIANCE_DILUTION`, and 2SLS LATE vs ITT (`IV_ESTIMATE_SUMMARY`).
+- `--running-var <col> --cutoff <float>`: unlocks `RDD_MANIPULATION_DETECTED`, `RDD_COVARIATE_JUMP`, `RDD_GLOBAL_VS_LOCAL_FLIP`, and `RDD_LOCAL_SUMMARY`.
+- `--cohort-time <col>`: unlocks `STAGGERED_ADOPTION_TWFE_RISK` (Goodman-Bacon / Callaway-Sant'Anna negative-weight TWFE warning).
+- `--followup-time <col>` / `--exposure-time <col>`: unlocks `IMMORTAL_TIME_BIAS_RISK`.
+- `--reliability <float>` / `--proxy-col <col>`: unlocks `MEASUREMENT_ERROR_ATTENUATION`.
+- `--sep <char>` / `--encoding <enc>`, `--format text|json|md`, `--verbose`, `--strict` (exit code 2 on CRITICAL).
+
+## Exit Codes
+
+- `0`: Completed without CLI/validation error (and no CRITICAL finding under `--strict`).
+- `1`: Controlled input/parse error (`ParseHintError` / `InputValidationError`); prints structured JSON (`ok: false`, `error`, `error_type`, `hint`, optional `preview_lines`/`available_columns`) to stdout when `--format json` is passed, or `Error:`/`Hint:` to stderr otherwise.
+- `2`: Completed with at least one `CRITICAL` finding under `--strict`.
+
+## Top-Level JSON Output Keys (`--format json`)
+
+- `verdict`: `"DO_NOT_TRUST_YET"` | `"PROCEED_WITH_CAUTION"` | `"LOOKS_SOUND"`
+- `mode`, `metric_spec`, `overall`, `findings`, `mix_shifts`, `passed_checks`, `skipped_checks`, `warnings_meta`, `interpretation_guardrails`
+
+## Docs
+
+- [llms-full.txt](llms-full.txt): Single-file complete reference (all flags, full `CHECK_CATALOG`, agent playbook, formulas, and Draft 2020-12 JSON Schemas).
+- [AGENTS.md](AGENTS.md): Repository entry guide and engineering invariants for coding agents.
+- [README.md](README.md): Overview, agent quickstart, visual walkthrough, and 20-problem probe matrix.
+- [docs/agent-playbook.md](docs/agent-playbook.md): Step-by-step operating procedure for AI agents.
+- [docs/checks.md](docs/checks.md): Exact formulas, thresholds, and false-positive boundaries for all 20 causal problems.
+- [skills/causallint/SKILL.md](skills/causallint/SKILL.md): Portable Agent Skill at standard repo discovery path (mirrored in `src/causallint/skill/SKILL.md`).
